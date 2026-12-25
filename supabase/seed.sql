@@ -1,0 +1,41 @@
+-- Zero Broker — optional seed data
+-- Run AFTER schema.sql. Creates one demo verified owner profile is NOT
+-- possible without an auth user, so this seed expects you to first sign up
+-- in the app, then replace the placeholder UUID below with your user id
+-- (Supabase dashboard → Authentication → Users), and mark yourself verified:
+--
+--   update public.profiles
+--   set role = 'owner', is_verified = true, phone = '+251 91 000 0000'
+--   where id = 'YOUR-USER-UUID';
+--
+-- Then run the inserts below with the same UUID.
+
+-- insert into public.properties
+--   (owner_id, title, description, area, subcity, price_etb, bedrooms,
+--    bathrooms, size_sqm, type, furnished, amenities, available_from,
+--    featured, status)
+-- values
+--   ('YOUR-USER-UUID',
+--    'Sunny 2-bedroom apartment near Bole Medhanialem',
+--    'Bright corner apartment with balcony, backup water tank and secure parking. Rented directly by the verified owner — no broker, no commission.',
+--    'Bole', 'Bole', 45000, 2, 2, 95, 'apartment', true,
+--    array['Balcony','Parking','Generator','Water tank','Elevator'],
+--    current_date, true, 'published'),
+--   ('YOUR-USER-UUID',
+--    'Modern 1-bedroom in Kazanchis, walk to UNECA',
+--    'Compact fully furnished one-bedroom ideal for professionals around Kazanchis.',
+--    'Kazanchis', 'Kirkos', 32000, 1, 1, 58, 'apartment', true,
+--    array['Fibre internet','Elevator','Security guard','Water tank'],
+--    current_date, true, 'published'),
+--   ('YOUR-USER-UUID',
+--    'Affordable 2-bedroom condominium in Ayat',
+--    'Clean condominium unit with tiled floors and a sunny living room.',
+--    'Ayat', 'Yeka', 18000, 2, 1, 72, 'condominium', false,
+--    array['Balcony','Water tank','Fitted kitchen'],
+--    current_date, false, 'published')
+-- returning id;
+--
+-- Add photos afterwards, e.g.:
+-- insert into public.property_images (property_id, url, sort_order)
+-- values ('PROPERTY-UUID',
+--   'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80', 0);
